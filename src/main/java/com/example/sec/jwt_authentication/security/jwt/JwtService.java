@@ -1,4 +1,4 @@
-package com.example.sec.jwt_authentication.security;
+package com.example.sec.jwt_authentication.security.jwt;
 
 import com.example.sec.jwt_authentication.dto.JwtAuthenticationDto;
 import io.jsonwebtoken.*;
@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import java.security.Key;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;

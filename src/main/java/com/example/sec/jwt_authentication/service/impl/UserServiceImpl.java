@@ -7,7 +7,7 @@ import com.example.sec.jwt_authentication.dto.UserDto;
 import com.example.sec.jwt_authentication.entity.User;
 import com.example.sec.jwt_authentication.mapper.UserMapper;
 import com.example.sec.jwt_authentication.repository.UserRepository;
-import com.example.sec.jwt_authentication.security.JwtService;
+import com.example.sec.jwt_authentication.security.jwt.JwtService;
 import com.example.sec.jwt_authentication.service.UserService;
 import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.security.crypto.password.PasswordEncoder;
