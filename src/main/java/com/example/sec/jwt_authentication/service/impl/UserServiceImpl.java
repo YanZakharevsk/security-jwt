@@ -5,10 +5,10 @@ import com.example.sec.jwt_authentication.dto.RefreshTokenDto;
 import com.example.sec.jwt_authentication.dto.UserCredentialsDto;
 import com.example.sec.jwt_authentication.dto.UserDto;
 import com.example.sec.jwt_authentication.entity.User;
+import com.example.sec.jwt_authentication.mapper.UserMapper;
 import com.example.sec.jwt_authentication.repository.UserRepository;
 import com.example.sec.jwt_authentication.security.JwtService;
 import com.example.sec.jwt_authentication.service.UserService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,14 +18,18 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
 
-
+    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper, JwtService jwtService, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.userMapper = userMapper;
+        this.jwtService = jwtService;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     public JwtAuthenticationDto singIn(UserCredentialsDto userCredentialsDto) throws AuthenticationException {
@@ -71,7 +75,7 @@ public class UserServiceImpl implements UserService {
         throw new AuthenticationException("Email or password is not correct");
     }
 
-    private User findByEmail(String emailFromToken) {
+    private User findByEmail(String emailFromToken) throws Exception {
         return userRepository.findByEmail(emailFromToken).orElseThrow(() -> new Exception(String.format("User with email %s not found", emailFromToken)));
     }
 

@@ -5,7 +5,8 @@ import com.example.sec.jwt_authentication.dto.RefreshTokenDto;
 import com.example.sec.jwt_authentication.dto.UserCredentialsDto;
 import com.example.sec.jwt_authentication.dto.UserDto;
 import org.springframework.data.crossstore.ChangeSetPersister;
-import org.springframework.security.core.AuthenticationException;
+
+import javax.naming.AuthenticationException;
 
 public interface UserService {
     JwtAuthenticationDto singIn(UserCredentialsDto userCredentialsDto) throws AuthenticationException;
