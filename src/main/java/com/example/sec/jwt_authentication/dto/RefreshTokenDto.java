@@ -1,8 +1,11 @@
 package com.example.sec.jwt_authentication.dto;
 
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class RefreshTokenDto {
     private String refreshToken;
 }

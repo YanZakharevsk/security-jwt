@@ -1,6 +1,5 @@
 package com.example.sec.jwt_authentication.security.jwt;
 
-import com.example.sec.jwt_authentication.security.CustomUserDetails;
 import com.example.sec.jwt_authentication.security.CustomUserServiceImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -10,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -34,7 +34,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private void setCustomUserDetailsToSecurityContextHolder(String token) {
         String email = jwtService.getEmailFromToken(token);
-        CustomUserDetails customUserDetails = customUserService.loadUserByUsername(email);
+        UserDetails customUserDetails = customUserService.loadUserByUsername(email);
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(customUserDetails,
                 null, customUserDetails.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authentication);
